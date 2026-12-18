@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>髙木 柊司 ポートフォリオ</title>
+<meta name="description" content="自分のPCで動くソフトウェアを作り、測って改善している学生エンジニアのポートフォリオです。">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1F4F0;
+    --grid: #DCE3DD;
+    --ink: #1B2A35;
+    --ink-soft: #52616B;
+    --pen: #2B55C9;
+    --marker: #F2C230;
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--paper);
+    /* 方眼紙: 8mm相当の格子 */
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    font-family: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.85;
+    font-feature-settings: "palt" 0;
+  }
+  a { color: var(--pen); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+
+  .page { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem 6rem; }
+  .sheet { max-width: var(--measure); }
+
+  /* 実測値に引く蛍光マーカー */
+  .m {
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(transparent 55%, var(--marker) 55%, var(--marker) 92%, transparent 92%);
+    padding: 0 0.1em;
+    font-weight: 500;
+  }
+
+  /* ヘッダー */
+  header.top { padding: 4.5rem 0 3.5rem; }
+  .who { font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 1.25rem; }
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.5rem;
+  }
+  .lead { font-size: 1.125rem; margin: 0 0 1.75rem; max-width: 34rem; }
+  .proof {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border-left: 3px solid var(--ink);
+    max-width: 34rem;
+    font-size: 0.95rem;
+  }
+  .proof dt { color: var(--ink-soft); }
+  .proof dd { margin: 0; }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; font-size: 0.95rem; }
+
+  /* セクション */
+  section { padding-top: 4rem; }
+  h2 {
+    font-size: 1.6rem;
+    line-height: 1.35;
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .intro { color: var(--ink-soft); margin: 0 0 2rem; }
+
+  /* 作品 */
+  .work { padding: 1.75rem 0; border-bottom: 1px solid var(--grid); }
+  .work:last-child { border-bottom: 0; }
+  .work h3 { font-size: 1.3rem; line-height: 1.4; margin: 0; }
+  .work .status { font-size: 0.85rem; font-weight: 500; color: var(--ink-soft); margin-left: 0.5rem; white-space: nowrap; }
+  .work .what { margin: 0.4rem 0 1rem; }
+  .facts { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.35rem 1rem; margin: 0 0 0.9rem; font-size: 0.95rem; }
+  .facts dt { color: var(--ink-soft); }
+  .facts dd { margin: 0; }
+  .facts ul { margin: 0; padding-left: 1.1rem; }
+  .links { font-size: 0.95rem; margin: 0; }
+
+  /* 学習ログ: 実験の順番なので番号を付ける */
+  ol.log { list-style: none; counter-reset: exp; margin: 0; padding: 0; }
+  ol.log > li { counter-increment: exp; position: relative; padding: 1.5rem 0 1.5rem 3.25rem; border-bottom: 1px solid var(--grid); }
+  ol.log > li::before {
+    content: counter(exp);
+    position: absolute; left: 0; top: 1.55rem;
+    width: 2rem; height: 2rem;
+    display: grid; place-items: center;
+    border: 2px solid var(--ink); border-radius: 50%;
+    font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    background: var(--paper);
+  }
+  ol.log h3 { font-size: 1.15rem; line-height: 1.45; margin: 0 0 0.5rem; }
+  ol.log ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+  code { font-size: 0.9em; background: #fff; padding: 0.05em 0.3em; border-radius: 3px; }
+  .row { margin: 0.25rem 0; }
+  .row b { font-weight: 500; color: var(--ink-soft); margin-right: 0.5rem; }
+  .learned { margin-top: 0.6rem; padding-left: 0.9rem; border-left: 3px solid var(--marker); }
+
+  table { border-collapse: collapse; margin: 0.75rem 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; background: #fff; }
+  th, td { padding: 0.4rem 0.8rem; text-align: left; border-bottom: 1px solid var(--grid); }
+  th { font-weight: 500; color: var(--ink-soft); }
+  td.num, th.num { text-align: right; }
+  .scroll { overflow-x: auto; }
+
+  .terms { display: grid; grid-template-columns: 9rem 1fr; gap: 0.6rem 1.25rem; margin: 0; }
+  .terms dt { font-weight: 700; }
+  .terms dd { margin: 0; }
+
+  footer { padding-top: 4rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+  @media (max-width: 34rem) {
+    .facts, .terms, .proof { grid-template-columns: 1fr; }
+    .facts dt, .terms dt, .proof dt { margin-top: 0.4rem; }
+    ol.log > li { padding-left: 2.75rem; }
+  }
+
+  /* ===== 仮想PC（JavaScriptが動くときだけ） ===== */
+  .desktop { display: none; }
+  .js .desktop { display: block; position: fixed; inset: 0; overflow: hidden; }
+  .js #store { display: none; }
+  .js body { overflow: hidden; }
+  button { font: inherit; color: inherit; }
+  button:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+  .icons { list-style: none; margin: 0; padding: 1.25rem 0.75rem; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 7.25rem); gap: 0.25rem; height: calc(100% - 44px); width: max-content; }
+  .icon { width: 7rem; height: 7rem; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.5rem 0.25rem; background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; font-size: 0.82rem; line-height: 1.35; text-align: center; }
+  .icon:hover { background: rgba(43, 85, 201, 0.08); border-color: rgba(43, 85, 201, 0.25); }
+  .icon svg { width: 40px; height: 40px; flex: none; }
+  .icon span { background: var(--paper); padding: 0 0.2em; }
+
+  .wallmark { position: absolute; right: 2rem; bottom: calc(44px + 1.5rem); margin: 0; text-align: right; font-size: 1.6rem; font-weight: 700; line-height: 1.3; color: rgba(27, 42, 53, 0.16); pointer-events: none; user-select: none; }
+  .wallmark span { display: block; font-size: 0.95rem; font-weight: 500; }
+
+  .win { position: absolute; display: flex; flex-direction: column; min-width: 18rem; min-height: 10rem; background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 rgba(27, 42, 53, 0.18); }
+  .win.inactive { border-color: var(--ink-soft); box-shadow: 3px 3px 0 rgba(27, 42, 53, 0.1); }
+  .win { resize: both; overflow: hidden; }
+  .win.max { inset: 0 0 44px 0 !important; width: auto !important; height: auto !important; box-shadow: none; resize: none; }
+  .win[hidden] { display: none; }
+  .bar { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.35rem 0.3rem 0.6rem; background: var(--ink); color: var(--paper); cursor: grab; user-select: none; touch-action: none; }
+  .win.inactive .bar { background: var(--ink-soft); }
+  .bar:active { cursor: grabbing; }
+  .bar svg { width: 18px; height: 18px; flex: none; }
+  .wtitle { flex: 1; margin: 0; padding: 0; border: 0; font-size: 0.9rem; font-weight: 500; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ctl { display: flex; gap: 0.25rem; }
+  .ctl button { width: 1.75rem; height: 1.5rem; display: grid; place-items: center; background: transparent; border: 1px solid rgba(241, 244, 240, 0.45); border-radius: 2px; cursor: pointer; color: var(--paper); }
+  .ctl button:hover { background: rgba(241, 244, 240, 0.15); }
+  .ctl .b-close:hover { background: #C8402F; border-color: #C8402F; }
+  .ctl svg { width: 10px; height: 10px; }
+  .wbody { flex: 1; overflow: auto; padding: 1.5rem 2rem 2rem; }
+  .wbody:focus { outline: none; }
+  .wbody > * { max-width: var(--measure); }
+  .win section, .win header.top { padding: 0; }
+  .win section > h2:first-child { display: none; }
+  .win header.top h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  .win .proof, .win code, .win table { background: var(--paper); }
+  .win ol.log > li::before { background: #fff; }
+  .win .work { padding-top: 0; border-bottom: 0; }
+
+  .files { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+  .files .icon { width: 100%; height: auto; min-height: 6.75rem; }
+  .files .icon span { background: none; }
+  .files small { display: block; color: var(--ink-soft); font-size: 0.75rem; }
+
+  .taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 0.4rem; padding: 0 0.4rem; background: var(--ink); color: var(--paper); z-index: 100000; }
+  .startbtn { height: 34px; padding: 0 0.9rem; display: flex; align-items: center; gap: 0.5rem; background: var(--marker); color: var(--ink); border: 0; border-radius: 2px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+  .tasks { flex: 1; display: flex; gap: 0.3rem; overflow-x: auto; min-width: 0; }
+  .task { height: 34px; max-width: 12rem; padding: 0 0.7rem; display: flex; align-items: center; gap: 0.4rem; background: transparent; border: 1px solid rgba(241, 244, 240, 0.3); border-radius: 2px; color: var(--paper); font-size: 0.82rem; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+  .task svg { width: 16px; height: 16px; flex: none; }
+  .task[aria-pressed="true"] { background: rgba(241, 244, 240, 0.16); border-color: var(--paper); }
+  .clock { padding: 0 0.6rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+  .startmenu { position: absolute; left: 0.4rem; bottom: 50px; width: 18rem; background: #fff; border: 2px solid var(--ink); box-shadow: 6px 6px 0 rgba(27, 42, 53, 0.18); z-index: 100001; }
+  .startmenu .me { padding: 1rem 1.1rem; background: var(--ink); color: var(--paper); }
+  .startmenu .me b { display: block; font-size: 1.15rem; }
+  .startmenu .me span { font-size: 0.82rem; opacity: 0.8; }
+  .startmenu ul { list-style: none; margin: 0; padding: 0.4rem; }
+  .startmenu li button, .startmenu li a { width: 100%; display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.6rem; background: none; border: 0; border-radius: 2px; text-align: left; font-size: 0.92rem; cursor: pointer; color: var(--ink); text-decoration: none; }
+  .startmenu li button:hover, .startmenu li a:hover { background: var(--paper); }
+  .startmenu svg { width: 22px; height: 22px; flex: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .win.opening { animation: pop 0.16s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.985); } }
+  }
+
+  @media (max-width: 720px) {
+    .icons { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(3, 1fr); width: 100%; height: auto; }
+    .icon { width: 100%; }
+    .win { position: fixed; inset: 0 0 44px 0 !important; width: auto !important; height: auto !important; min-width: 0; box-shadow: none; resize: none; }
+    .ctl .b-max { display: none; }
+    .bar { cursor: default; }
+    .wbody { padding: 1.25rem 1.1rem 2rem; }
+    .wallmark { font-size: 1.2rem; }
+    .task { max-width: 7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="desktop" id="desktop">
+  <ul class="icons" id="icons" aria-label="デスクトップのアイコン"></ul>
+  <p class="wallmark" aria-hidden="true">髙木 柊司<span>名古屋市立大学 国際文化学科</span></p>
+  <div id="layer"></div>
+  <div class="startmenu" id="startmenu" hidden>
+    <div class="me"><b>髙木 柊司</b><span>名古屋市立大学 国際文化学科</span></div>
+    <ul id="startlist"></ul>
+  </div>
+  <div class="taskbar" role="toolbar" aria-label="タスクバー">
+    <button class="startbtn" id="startbtn" aria-expanded="false" aria-controls="startmenu">メニュー</button>
+    <div class="tasks" id="tasks"></div>
+    <span class="clock" id="clock"></span>
+  </div>
+</div>
+
+<div class="page" id="store">
+
+<header class="top" id="readme" data-page data-title="はじめに.txt" data-icon="doc">
+  <p class="who">髙木 柊司 ／ 名古屋市立大学 国際文化学科</p>
+  <h1>ローカルで<br>動かす。</h1>
+  <p class="lead">自分のPCで動くソフトウェアを作っています。速さや軽さは数値で測り、その結果で採用するか戻すかを決めています。</p>
+  <dl class="proof">
+    <dt>ローカルLLM</dt><dd>VRAM 10GBのPCで35Bモデルの文章生成を <span class="m">約43〜74 → 約110 tok/s</span>。LoRAでエージェント課題の成功率を <span class="m">88 → 93%</span></dd>
+    <dt>使う言語</dt><dd>Rust、JavaScript、Java、C#、Python</dd>
+  </dl>
+  <nav class="nav" aria-label="ページ内リンク">
+    <a href="#works">作品</a>
+    <a href="#agent-made">AIエージェントに任せて作ったもの</a>
+    <a href="#llm">ローカルLLMの学習ログ</a>
+    <a href="#howto">AIとの開発の進め方</a>
+    <a href="#contact">連絡先</a>
+  </nav>
+</header>
+
+<main class="sheet">
+
+<section id="works" aria-labelledby="works-h" data-page data-title="作品" data-icon="folder" data-kind="folder">
+  <h2 id="works-h">作品</h2>
+  <p class="intro">それぞれ、何を作ったかと、自分で決めたことを書いています。</p>
+
+  <article class="work">
+    <h3>エモクロア AI-DL<span class="status">制作中</span></h3>
+    <p class="what">友人どうしでTRPG「エモクロア」を遊ぶためのアプリです。ゲームマスターをローカルLLMが務め、登場人物ごとに別の声で読み上げます。</p>
+    <dl class="facts">
+      <dt>決めたこと</dt>
+      <dd><ul>
+        <li>ダイスの判定はルールエンジンで計算し、LLMには語りだけを任せる。LLMが判定を間違えないようにするため</li>
+        <li>VRAM 10GBの中で、LLMはGPU、読み上げ（Irodori-TTS）はCPUと分担する</li>
+        <li>ボイスチャットと一緒に使う前提で、雑談用の入力欄を置かない</li>
+      </ul></dd>
+      <dt>技術</dt><dd>JavaScript、ローカルLLM（Qwen 35B）、Irodori-TTS</dd>
+    </dl>
+    <p class="links"><a href="https://github.com/teamkller1200/emoklore-ai-dl">GitHub</a></p>
+  </article>
+
+  <article class="work">
+    <h3>tmon</h3>
+    <p class="what">Windowsのタスクマネージャーと同じ情報を、ターミナルの中で見られるシステムモニタです。</p>
+    <dl class="facts">
+      <dt>できること</dt>
+      <dd>CPU・メモリ・ディスク・ネットワーク・GPUの使用率と60秒間のグラフ、プロセス一覧の並べ替えと絞り込み、プロセスの終了</dd>
+      <dt>決めたこと</dt>
+      <dd>プロセスを終了する前に確認画面を出す。確認した時点の開始時刻を覚えておき、終了する直前に照らし合わせて、PIDが別のプロセスに使い回されていたら中止する</dd>
+      <dt>技術</dt><dd>Rust、ratatui</dd>
+    </dl>
+    <p class="links"><a href="https://github.com/teamkller1200/tmon">GitHub</a></p>
+  </article>
+
+  <article class="work">
+    <h3>Device Hub</h3>
+    <p class="what">Razer製キーボードとHyperX製マウスを、1つの画面でまとめて設定できるWindowsアプリです。メーカーごとに別々の設定ソフトを常駐させずに済みます。</p>
+    <dl class="facts">
+      <dt>できること</dt>
+      <dd>キーボードのライティングとゲームモード、マウスのDPI・ポーリングレート・LED色の設定、タスクトレイでのバッテリー残量表示</dd>
+      <dt>技術</dt><dd>Rust、egui、USB HID通信</dd>
+    </dl>
+    <p class="links"><a href="https://github.com/teamkller1200/device_hub">GitHub</a></p>
+  </article>
+
+  <article class="work">
+    <h3>Meou<span class="status">中断</span></h3>
+    <p class="what">Minecraft 1.21.1 に、プレイヤーについて回る猫のコンパニオンを追加する mod です。装備したスキルを、条件を満たすと自動で使います。</p>
+    <dl class="facts">
+      <dt>できること</dt>
+      <dd>追従と離れたときの合流、複数体の所有、アイテムの保管、GUIでの名前とスキルの変更</dd>
+      <dt>技術</dt><dd>Java 21、Fabric</dd>
+    </dl>
+    <p class="links"><a href="https://github.com/teamkller1200/Meou">GitHub</a></p>
+  </article>
+
+  <article class="work">
+    <h3>Trench Idle<span class="status">中断・振り返り</span></h3>
+    <p class="what">深海を潜っていく放置ゲームです。ゲームバランスの調整で行き詰まり、開発を止めました。何が問題だったかを記録しています。</p>
+    <dl class="facts">
+      <dt>測ったこと</dt>
+      <dd>遊び方を変えた30日分のプレイをシミュレーションし、テスト127件を用意して調整しました</dd>
+      <dt>分かったこと</dt>
+      <dd>遺物1枚の効果（<span class="m">+8〜25%</span>）が、海溝移動1回の倍率（<span class="m">×2.5</span>）に埋もれていました。遺物を強くする案は、別の資源の使い道をなくしてしまい、成長の仕組みの根本から作り直す必要があると判断しました</dd>
+      <dt>技術</dt><dd>JavaScript</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="agent-made" aria-labelledby="agent-h" data-page data-title="AIに任せて作ったもの" data-icon="folder" data-kind="folder">
+  <h2 id="agent-h">AIエージェントに任せて作ったもの</h2>
+  <p class="intro">コードはほぼAIエージェントが書き、自分は内容の指示と、出来上がったものの確認と修正の指示をしました。</p>
+
+  <article class="work">
+    <h3>夕凪町（日本の田舎町の3Dワールド）</h3>
+    <p class="what">寂れた商店街、稲荷神社、単線の無人駅、里山をブラウザの中で歩いて回れる3Dワールドです。建物や小物の3Dモデルは、すべてBlenderのPythonスクリプトで生成しています。</p>
+    <dl class="facts">
+      <dt>指示したこと</dt>
+      <dd><ul>
+        <li>鳥居と祠が重なっていたので、神社建築の資料に合わせて、鳥居・石段・本殿が手前から奥へ並ぶ配置に直させた</li>
+        <li>看板建築を斜めから見ると裏側が平らだったので、背後に瓦屋根を付けさせた</li>
+        <li>画面のスクリーンショットを撮って確認し、直すところを指示する作業をくり返した</li>
+      </ul></dd>
+      <dt>使ったもの</dt><dd>Antigravity、Blender（Python）、Webブラウザ上の3D表示</dd>
+    </dl>
+  </article>
+
+  <article class="work">
+    <h3>GPUのしくみ 解説動画</h3>
+    <p class="what">GPUがどのように並列で計算するかを、約1分で説明する動画です。映像はJavaScript（Canvas）で描き、ナレーションはVOICEVOXで読み上げています。</p>
+    <dl class="facts">
+      <dt>使ったもの</dt><dd>Codex、JavaScript（Canvas）、VOICEVOX</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="llm" aria-labelledby="llm-h" data-page data-title="ローカルLLMの学習ログ" data-icon="note">
+  <h2 id="llm-h">ローカルLLMの学習ログ</h2>
+  <p class="intro">35Bパラメータのモデルを、家庭用PC（Ryzen 7 5700X、メモリ64GB、VRAM 10GB）でどこまで速く動かせるかを試しました。試した順に並べています。</p>
+
+  <ol class="log">
+    <li>
+      <h3>MoEモデルなら、VRAMに収まらなくても動かせる</h3>
+      <p class="row"><b>試したこと</b>Qwen 35B-A3B は、全体が35Bでも1トークンの計算に使うのは3B分のエキスパートだけです。エキスパートの一部をメインメモリに置き、CPUで計算させました。</p>
+      <p class="learned">VRAMに全部を載せなくても、実用的な速さで動きました。計算に使う量（アクティブパラメータ）が速さを決め、全体の大きさはメモリ容量の問題になると分かりました。</p>
+    </li>
+    <li>
+      <h3>投機的デコードは、出力の種類で効き方が大きく変わる</h3>
+      <p class="row"><b>試したこと</b>すでにある文脈から次のトークンを先読みする方式（n-gram）を有効にし、64kコンテキストで測りました。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>出力の種類</th><th class="num">生成速度</th></tr></thead>
+        <tbody>
+          <tr><td>既存のコードを書き換える</td><td class="num"><span class="m">196〜203 tok/s</span></td></tr>
+          <tr><td>文章を一から書く</td><td class="num">約 67 tok/s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="learned">コードの書き換えは、入力にある文字列を繰り返す部分が多いので先読みが当たります。文章を一から書くときは当たらず、速くなりません。</p>
+    </li>
+    <li>
+      <h3>先読みの当たる割合が上がっても、速くなるとは限らない</h3>
+      <p class="row"><b>試したこと</b>先読み用の層（MTP）の量子化を Q4_K から Q8_0 に上げ、精度を高めました。</p>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th class="num">Q4_K（元のまま）</th><th class="num">Q8_0</th></tr></thead>
+        <tbody>
+          <tr><td>先読みが当たった割合</td><td class="num">79.7%</td><td class="num">82.4%</td></tr>
+          <tr><td>コード書き換えの速度</td><td class="num"><span class="m">178〜196 tok/s</span></td><td class="num">116〜156 tok/s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="learned">当たる割合は上がりましたが、1回の先読みにかかる時間が延びて全体は遅くなりました。Q8_0は採用せず、Q4_Kに戻しました。一方、使っていないMTP層をモデルファイルから取り除くと、速度が約 <span class="m">6%</span> 上がりました。</p>
+    </li>
+    <li>
+      <h3>推論エンジンをStrataに替え、文章の生成を約1.5倍以上にした</h3>
+      <p class="row"><b>試したこと</b>llama.cpp、ik_llama.cpp、Strata（PolyStrata）の3つのエンジンを同じモデルで比べ、一番速いStrataを採用しました。そのうえで、GPUに載っているエキスパートを優先して選ぶ設定（<code>--cache-bias</code>）、先読み（MTP）、KVキャッシュの8bit化を組み合わせました。</p>
+      <div class="scroll"><table>
+        <thead><tr><th></th><th class="num">最初（llama.cpp）</th><th class="num">最終（Strata）</th></tr></thead>
+        <tbody>
+          <tr><td>新しく書く文章</td><td class="num">約43〜74 tok/s</td><td class="num"><span class="m">約110〜114 tok/s</span></td></tr>
+          <tr><td>プロンプトの読み込み</td><td class="num">約1,290 tok/s</td><td class="num"><span class="m">約2,000 tok/s</span></td></tr>
+          <tr><td>コンテキスト長</td><td class="num">64k</td><td class="num">128k</td></tr>
+          <tr><td>ツール呼び出しのテスト</td><td class="num">文脈があふれてエラー</td><td class="num">66回中65回成功</td></tr>
+        </tbody>
+      </table></div>
+      <p class="row"><b>途中で見つけた問題</b></p>
+      <ul>
+        <li>エージェント用のクライアントが生成パラメータを送っておらず、毎回いちばん確率の高いトークンだけを選ぶ状態（greedy）になっていました。Qwen公式の推奨値を設定して直しました。</li>
+        <li>クライアントがトークン数を少なめに見積もり、コンテキストがあふれていました。サーバー側で出力の上限を自動で縮め、クライアント側で会話の要約を早めに始めるようにしました。</li>
+        <li>作業中にPCが固まる原因は、GPUメモリのオーバークロックでした。</li>
+      </ul>
+      <p class="learned">速さはエンジンの選択と設定で大きく変わりました。途中で測り方を変えたので、最初の数値は厳密な比較ではありません。一方、行列計算のカーネルの書き換えなど、エンジンのソースを書き換える改造は効果がありませんでした。そのうちの1つが次の実験です。</p>
+    </li>
+    <li>
+      <h3>見積もった待ち時間は、実際には隠れていた</h3>
+      <p class="row"><b>試したこと</b>Strataのソースを改造し、GPUにないエキスパートをGPU側へまとめてコピーするようにしました。1トークンあたり約2.4msの待ちが減ると見積もっていました。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>方式</th><th class="num">中央値</th></tr></thead>
+        <tbody>
+          <tr><td>元の方式</td><td class="num"><span class="m">122.6 tok/s</span></td></tr>
+          <tr><td>改造版</td><td class="num">111.6 tok/s</td></tr>
+        </tbody>
+      </table></div>
+      <p class="learned">元の方式では、CPUがエキスパートを計算している間もGPUは自分の計算を進めていて、待ち時間はほとんど発生していませんでした。改造版はコピーの時間がそのまま上乗せされたので、元に戻しました。見積もりだけで判断せず、測ってから決める理由になった実験です。</p>
+    </li>
+    <li>
+      <h3>LoRAの1回目は、変化が量子化の誤差に埋もれた</h3>
+      <p class="row"><b>試したこと</b>AIエージェントの課題を自分のPCで解かせ、成功した記録を学習データにしました。VRAMが足りないので、学習はColabのGPUで行い、共有エキスパートと注意機構の層だけにLoRAを付けました。</p>
+      <p class="learned">学習による重みの変化は0.3〜2%で、4bit量子化の誤差（約7%）より小さく、評価でも偶然の差と区別できませんでした。課題も易しすぎて、学習の前から成功していました。</p>
+    </li>
+    <li>
+      <h3>LoRAの2回目で、成功率が上がり思考が短くなった</h3>
+      <p class="row"><b>試したこと</b>学習率・周回数・ランクを強め（1e-4→2e-4、2周→3周、16→32）、難しい課題を増やしました。短い思考と長い思考の組を作り、DPO（比較学習）で短い方を選ぶように学習させました。評価には学習に使っていない問題を使いました。</p>
+      <div class="scroll"><table>
+        <thead><tr><th>項目</th><th class="num">学習前</th><th class="num">2回目の学習後</th></tr></thead>
+        <tbody>
+          <tr><td>エージェント課題の成功率</td><td class="num">88%</td><td class="num"><span class="m">93%</span></td></tr>
+          <tr><td>算数の思考の長さ（正解率は98%で同じ）</td><td class="num">1559</td><td class="num"><span class="m">1252</span></td></tr>
+          <tr><td>コードの正解率</td><td class="num">92%</td><td class="num"><span class="m">95%</span></td></tr>
+          <tr><td>生成速度</td><td class="num">基準</td><td class="num">2〜3% 遅い</td></tr>
+        </tbody>
+      </table></div>
+      <p class="learned">思考を約2割短くしても正解率は下がりませんでした。一方で、思考なしのモードでは途中の計算を省いて間違えるようになりました。改善と副作用の両方を数値で確かめ、思考ありで使う前提で採用しました。</p>
+    </li>
+  </ol>
+
+  <h3 style="font-size:1.15rem;margin:2.5rem 0 1rem;">実験を通して理解したこと</h3>
+  <dl class="terms">
+    <dt>prefill と decode</dt><dd>入力をまとめて読む段階（prefill）は計算量で、1トークンずつ生成する段階（decode）はメモリの読み出し速度で速さが決まる</dd>
+    <dt>量子化</dt><dd>重みのビット数を減らしてメモリと読み出し量を減らす。層ごとに精度を変えられ、速さと品質の両方に影響する</dd>
+    <dt>KVキャッシュ</dt><dd>過去のトークンの計算結果を保存しておく領域。コンテキストを長くするほどVRAMを使う</dd>
+    <dt>MoE</dt><dd>トークンごとに一部のエキスパートだけを使う構造。全体は大きくても、1トークンの計算量は小さい</dd>
+    <dt>投機的デコード</dt><dd>軽い方法で次のトークンを予想し、本体のモデルでまとめて確かめる。予想が当たるほど速くなる</dd>
+    <dt>LoRA</dt><dd>元の重みは固定し、小さな差分の行列だけを学習する。少ないVRAMで学習できるが、効かせる層と強さを選ぶ必要がある</dd>
+    <dt>DPO</dt><dd>良い答えと悪い答えの組を見せ、良い方を選びやすくする学習。正解を1つ用意しなくても、好ましい方向へ寄せられる</dd>
+  </dl>
+</section>
+
+<section id="howto" aria-labelledby="howto-h" data-page data-title="AIとの開発の進め方.txt" data-icon="doc">
+  <h2 id="howto-h">AIとの開発の進め方</h2>
+  <p>実装の多くは Claude Code などのAIエージェントと一緒に進めています。役割は次のように分けています。</p>
+  <dl class="facts">
+    <dt>自分</dt><dd>何を作るかと要件を決める。技術を選ぶ。計測結果を見て、採用するか戻すかを決める。コードを読んで説明できる状態にする</dd>
+    <dt>AI</dt><dd>実装、テスト、計測、調査を分担して進める</dd>
+  </dl>
+  <p>AIエージェントが安全に作業できるよう、操作できるフォルダの制限、トークン認証、実行できるコマンドの許可リストを備えた中継サーバーや、作業ルールを守らせるフックも自分で整えています。</p>
+</section>
+
+<section id="contact" aria-labelledby="contact-h" data-page data-title="連絡先" data-icon="mail">
+  <h2 id="contact-h">連絡先</h2>
+  <dl class="facts">
+    <dt>GitHub</dt><dd><a href="https://github.com/teamkller1200">github.com/teamkller1200</a></dd>
+    <dt>メール</dt><dd><a href="mailto:ts12070721@gmail.com">ts12070721@gmail.com</a></dd>
+  </dl>
+</section>
+
+</main>
+
+<footer>最終更新 2026年12月</footer>
+</div>
+
+<script>
+(() => {
+  const INK = '#1B2A35', MARK = '#F2C230';
+  const ICONS = {
+    doc: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 4h15l7 7v25H9z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M24 4v7h7" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M13 18h14M13 23h14M13 28h9" stroke="${INK}" stroke-width="2"/></svg>`,
+    folder: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9h12l3 4h17v21H4z" fill="${MARK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M4 17h32" stroke="${INK}" stroke-width="2"/></svg>`,
+    note: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="4" width="25" height="32" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M12 4v32" stroke="${INK}" stroke-width="2"/><rect x="16" y="22" width="3" height="8" fill="${INK}"/><rect x="21" y="16" width="3" height="14" fill="${MARK}" stroke="${INK}" stroke-width="1.5"/><rect x="26" y="11" width="3" height="19" fill="${INK}"/></svg>`,
+    mail: `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="22" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M4 10l16 12 16-12" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/></svg>`
+  };
+  const CTL = {
+    min: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 8h8" stroke="currentColor" stroke-width="1.6"/></svg>',
+    max: '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+    close: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>'
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const layer = $('layer'), tasks = $('tasks'), menu = $('startmenu'), startBtn = $('startbtn');
+  const mobile = matchMedia('(max-width: 720px)');
+  const pages = {};
+  const top = [];
+
+  // ページを登録する。フォルダの中の article は、ファイルとして扱う
+  document.querySelectorAll('#store [data-page]').forEach((el) => {
+    pages[el.id] = { el, title: el.dataset.title, icon: el.dataset.icon || 'doc', kind: el.dataset.kind || 'doc' };
+    top.push(el.id);
+    if (el.dataset.kind !== 'folder') return;
+    pages[el.id].children = [...el.querySelectorAll(':scope > article')].map((a, i) => {
+      a.id = a.id || `${el.id}-${i + 1}`;
+      const h = a.querySelector('h3');
+      const status = h.querySelector('.status');
+      pages[a.id] = { el: a, title: h.firstChild.textContent.trim(), status: status ? status.textContent : '', icon: 'doc', kind: 'doc' };
+      return a.id;
+    });
+  });
+
+  const iconButton = (id, extra = '') =>
+    `<button class="icon" type="button" data-open="${id}">${ICONS[pages[id].icon]}<span>${pages[id].title}${extra}</span></button>`;
+
+  $('icons').innerHTML = top.map((id) => `<li>${iconButton(id)}</li>`).join('');
+  $('startlist').innerHTML = top.map((id) => `<li><button type="button" data-open="${id}">${ICONS[pages[id].icon]}${pages[id].title}</button></li>`).join('')
+    + `<li><a href="https://github.com/teamkller1200" target="_blank" rel="noopener">${ICONS.doc}GitHub を開く</a></li>`;
+
+  const wins = new Map();
+  let z = 10, opened = 0;
+
+  function bounds() { return { w: innerWidth, h: innerHeight - 44 }; }
+
+  // 開いているウィンドウをURLの#に反映する。書き換えられない環境では何もしない
+  function setHash(id) {
+    try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (_) {}
+  }
+
+  function focusWin(id) {
+    wins.forEach((w, key) => {
+      const on = key === id;
+      w.el.classList.toggle('inactive', !on);
+      w.task.setAttribute('aria-pressed', on && !w.el.hidden ? 'true' : 'false');
+    });
+    const w = wins.get(id);
+    if (!w) return;
+    w.el.style.zIndex = ++z;
+    setHash(id);
+  }
+
+  function activeId() {
+    let best = null, bz = -1;
+    wins.forEach((w, key) => { if (!w.el.hidden && +w.el.style.zIndex > bz) { bz = +w.el.style.zIndex; best = key; } });
+    return best;
+  }
+
+  function open(id) {
+    const p = pages[id];
+    if (!p) return;
+    closeMenu();
+    const existing = wins.get(id);
+    if (existing) { existing.el.hidden = false; focusWin(id); existing.body.focus(); return; }
+
+    const el = document.createElement('div');
+    el.className = 'win opening';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-labelledby', 'wt-' + id);
+    el.innerHTML = `<div class="bar">${ICONS[p.icon]}<h2 class="wtitle" id="wt-${id}"></h2><div class="ctl">`
+      + `<button type="button" class="b-min" aria-label="最小化">${CTL.min}</button>`
+      + `<button type="button" class="b-max" aria-label="最大化">${CTL.max}</button>`
+      + `<button type="button" class="b-close" aria-label="閉じる">${CTL.close}</button></div></div><div class="wbody" tabindex="0"></div>`;
+    el.querySelector('.wtitle').textContent = p.title;
+    const body = el.querySelector('.wbody');
+
+    let placeholder = null;
+    if (p.kind === 'folder') {
+      const intro = p.el.querySelector('.intro');
+      if (intro) body.appendChild(intro.cloneNode(true));
+      const ul = document.createElement('ul');
+      ul.className = 'files';
+      ul.innerHTML = p.children.map((cid) => `<li>${iconButton(cid, pages[cid].status ? `<small>${pages[cid].status}</small>` : '')}</li>`).join('');
+      body.appendChild(ul);
+    } else {
+      // 本文を一時的にウィンドウへ移し、閉じたら元の場所へ戻す
+      placeholder = document.createComment(id);
+      p.el.before(placeholder);
+      body.appendChild(p.el);
+    }
+
+    const b = bounds();
+    const ICON_COL = 140; // デスクトップのアイコン列を隠さない
+    const step = (opened++ % 6) * 28;
+    const w = Math.max(320, Math.min(760, b.w - ICON_COL - 24 - step));
+    const h = Math.min(620, b.h - 48);
+    el.style.width = w + 'px';
+    el.style.height = h + 'px';
+    el.style.left = Math.max(8, Math.min(ICON_COL + step, b.w - w - 8)) + 'px';
+    el.style.top = Math.min(20 + step, Math.max(8, b.h - h - 8)) + 'px';
+    el.addEventListener('animationend', () => el.classList.remove('opening'), { once: true });
+
+    const task = document.createElement('button');
+    task.type = 'button';
+    task.className = 'task';
+    task.innerHTML = ICONS[p.icon];
+    task.append(p.title);
+    tasks.appendChild(task);
+
+    const rec = { el, body, task, placeholder };
+    wins.set(id, rec);
+    layer.appendChild(el);
+
+    el.addEventListener('pointerdown', () => { if (activeId() !== id) focusWin(id); });
+    el.querySelector('.b-close').addEventListener('click', () => close(id));
+    el.querySelector('.b-min').addEventListener('click', () => minimize(id));
+    el.querySelector('.b-max').addEventListener('click', () => el.classList.toggle('max'));
+    el.querySelector('.bar').addEventListener('dblclick', (e) => { if (!e.target.closest('button') && !mobile.matches) el.classList.toggle('max'); });
+    task.addEventListener('click', () => {
+      if (el.hidden) { el.hidden = false; focusWin(id); }
+      else if (activeId() === id) minimize(id);
+      else focusWin(id);
+    });
+    drag(el, el.querySelector('.bar'));
+
+    focusWin(id);
+    body.focus();
+  }
+
+  function minimize(id) {
+    const w = wins.get(id);
+    w.el.hidden = true;
+    w.task.setAttribute('aria-pressed', 'false');
+    const next = activeId();
+    if (next) focusWin(next); else setHash('');
+  }
+
+  function close(id) {
+    const w = wins.get(id);
+    if (!w) return;
+    if (w.placeholder) w.placeholder.replaceWith(pages[id].el);
+    w.el.remove();
+    w.task.remove();
+    wins.delete(id);
+    const next = activeId();
+    if (next) { focusWin(next); wins.get(next).body.focus(); }
+    else setHash('');
+  }
+
+  function drag(el, bar) {
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button') || mobile.matches || el.classList.contains('max')) return;
+      const sx = e.clientX - el.offsetLeft, sy = e.clientY - el.offsetTop;
+      bar.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const b = bounds();
+        el.style.left = Math.min(Math.max(ev.clientX - sx, 80 - el.offsetWidth), b.w - 80) + 'px';
+        el.style.top = Math.min(Math.max(ev.clientY - sy, 0), b.h - 32) + 'px';
+      };
+      const up = () => { bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); };
+      bar.addEventListener('pointermove', move);
+      bar.addEventListener('pointerup', up);
+    });
+  }
+
+  function closeMenu() { menu.hidden = true; startBtn.setAttribute('aria-expanded', 'false'); }
+
+  startBtn.addEventListener('click', () => {
+    const show = menu.hidden;
+    menu.hidden = !show;
+    startBtn.setAttribute('aria-expanded', String(show));
+    if (show) menu.querySelector('button').focus();
+  });
+
+  // アイコン・メニュー・本文内の「#〜」リンクで、ウィンドウを開く
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-open]');
+    if (opener) { open(opener.dataset.open); return; }
+    const a = e.target.closest('a[href^="#"]');
+    if (a && pages[a.getAttribute('href').slice(1)]) { e.preventDefault(); open(a.getAttribute('href').slice(1)); return; }
+    if (!menu.hidden && !e.target.closest('#startmenu, #startbtn')) closeMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!menu.hidden) { closeMenu(); startBtn.focus(); return; }
+    const id = activeId();
+    if (id) close(id);
+  });
+
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (pages[id]) open(id); });
+
+  const clock = $('clock');
+  const tick = () => { clock.textContent = new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }); };
+  tick();
+  setInterval(tick, 15000);
+
+  const first = location.hash.slice(1);
+  open('readme');
+  if (pages[first] && first !== 'readme') open(first);
+})();
+</script>
+</body>
+</html>
